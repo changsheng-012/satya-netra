@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5145cd">
+  <meta name="description" content="Explore explainable review rules across three synthetic welfare scheme datasets. Runs locally in the browser.">
+  <title>Satya Netra · Audit overview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h12m4 0h2M3 18h2m4 0h12"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V4c6-6 9 4 15-1v11c-6 5-9-5-15 1"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-2 3-3a4.25 4.25 0 0 1 6 6l-3 3m-4 4-3 3a4.25 4.25 0 0 1-6-6l3-3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L4 19a1.4 1.4 0 0 0 1 2h14a1.4 1.4 0 0 0 1-2L14 9V3M8 13h8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header>
+    <div class="wrap topbar">
+      <a href="#overview" class="brand" aria-label="Satya Netra home">
+        <svg viewBox="0 0 44 36" width="42" height="36" aria-hidden="true">
+          <path fill="#5446d6" d="M1 18Q10 3 22 3t21 15Q34 33 22 33T1 18Z"/>
+          <circle cx="22" cy="18" r="10.6" fill="white"/>
+          <circle cx="22" cy="18" r="6.7" fill="#211c50"/><circle cx="25.8" cy="14.4" r="2.7" fill="white"/>
+          <path d="M9 8Q15 2 22 2" fill="none" stroke="#5446d6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Satya Netra
+      </a>
+      <nav aria-label="Main">
+        <a href="#overview">Overview</a>
+        <a href="#queue">Review queue</a>
+        <a href="#districts">Districts</a>
+        <a href="#method">How it works</a>
+      </nav>
+      <span class="source"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg><span id="source-label">Synthetic data</span></span>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="heading">
+      <div><h1 id="title">Audit overview</h1><p id="subtitle">Reading synthetic records…</p></div>
+      <div id="actions" class="actions" hidden>
+        <button data-action="import"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>Import CSV</button>
+        <button data-action="export" class="primary" id="export"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Export CSV</span></button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to use the local data review demo.</noscript>
+    <div id="view"></div>
+    <footer><span>Satya Netra &nbsp; / &nbsp; Synthetic data only</span><span>Review status lasts until you reset, reload or replace the dataset.</span></footer>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="dialog-head"><h2 id="panel-title"></h2><button class="icon-only" data-action="close" aria-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div id="panel-body"></div>
+  </dialog>
+  <div role="status" aria-live="polite" id="notice" hidden></div>
+  <script src="src/csv.js"></script>
+  <script src="src/engine.js"></script>
+  <script src="src/sample.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
